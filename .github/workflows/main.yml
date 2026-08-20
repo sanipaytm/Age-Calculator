@@ -44,7 +44,13 @@ jobs:
     - name: Prepare web files
       run: |
         mkdir -p app/src/main/assets/www
-        cp -r ./* app/src/main/assets/www/
+        find . -maxdepth 1 -type f \( -name "*.html" -o -name "*.htm" -o -name "*.css" -o -name "*.js" -o -name "*.json" \) -exec cp {} app/src/main/assets/www/ \;
+        for dir in css js images fonts assets; do
+          if [ -d "$dir" ]; then
+            cp -r "$dir" app/src/main/assets/www/
+          fi
+        done
+        echo "✅ Web files copied successfully!"
     
     - name: Create AndroidManifest.xml
       run: |
@@ -144,10 +150,17 @@ jobs:
         android.enableJetifier=true
         EOF
     
+    - name: Download Gradle wrapper
+      run: |
+        mkdir -p gradle/wrapper
+        curl -L https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+        curl -L https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradle/wrapper/gradle-wrapper.properties -o gradle/wrapper/gradle-wrapper.properties
+        echo "distributionUrl=https\\://services.gradle.org/distributions/gradle-8.2-bin.zip" >> gradle/wrapper/gradle-wrapper.properties
+    
     - name: Build APK
       run: |
         chmod +x gradlew
-        ./gradlew assembleDebug
+        ./gradlew assembleDebug --no-daemon
     
     - name: Upload APK
       uses: actions/upload-artifact@v4
