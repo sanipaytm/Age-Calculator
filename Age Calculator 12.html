@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOB Comparator · Sandeep</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f2fc 0%, #e9edf5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 12px 20px 20px;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 20px 20px 24px;
+            box-shadow: 0 20px 40px rgba(0, 20, 30, 0.15), 0 6px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s;
+            margin-top: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .brand-name {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 40%, #4facfe 80%, #43e97b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(245, 87, 108, 0.15);
+            display: inline-block;
+            margin-bottom: 0px;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-top: 0px;
+            letter-spacing: 0.3px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(120deg, #1a2b4c, #3b5b8c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .top-calendar-badge {
+            background: #ffffff;
+            padding: 4px 14px;
+            border-radius: 60px;
+            border: 2px solid #1a2b4c;
+            color: #1a2b4c;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 12px;
+            margin: 0 auto 16px auto;
+            width: 100%;
+            max-width: 100%;
+            box-shadow: 0 6px 14px rgba(26, 43, 76, 0.08);
+            transition: 0.2s;
+            min-height: 40px;
+        }
+
+        .top-calendar-badge .icon-box {
+            background: #1a2b4c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.1;
+            min-width: 38px;
+        }
+
+        .top-calendar-badge .icon-box .day {
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .top-calendar-badge .icon-box .month {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            opacity: 0.9;
+        }
+
+        .top-calendar-badge .text-box {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            flex: 0 1 auto;
+            padding-left: 50px;
+        }
+
+        .top-calendar-badge .text-box span {
+            font-size: 9px;
+            color: #6b7280;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .top-calendar-badge .text-box strong {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0b1e33;
+            letter-spacing: 0.6px;
+            line-height: 1.2;
+        }
+
+        .section {
+            padding: 12px 14px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+
+        .aadhaar-section {
+            background: #e3f0fa;
+            border: 1px solid rgba(26, 107, 181, 0.15);
+        }
+
+        .doc-section {
+            background: #dff7e3;
+            border: 1px solid rgba(26, 157, 90, 0.15);
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            background: white;
+            color: #0b1e33;
+            text-align: center;
+            outline: 2px solid #d1d5db;
+            transition: all 0.25s ease;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        input[type="tel"]::placeholder {
+            color: #ccc;
+            opacity: 0.5;
+            font-weight: 300;
+        }
+
+        input[type="tel"]:focus {
+            outline: 2px solid #1a6fb5;
+            box-shadow: 0 0 0 4px rgba(26, 111, 181, 0.1);
+        }
+
+        input.valid-date {
+            outline: 2px solid #28a745 !important;
+            background-color: #f0fff4;
+        }
+
+        input.invalid-date {
+            outline: 2px solid #dc3545 !important;
+            background-color: #fff5f5;
+        }
+
+        .result-box {
+            background: #1a6fb5;
+            border-radius: 14px;
+            padding: 8px 4px;
+            display: flex;
+            justify-content: space-around;
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .result-box.green {
+            background: #1a9d5a;
+        }
+
+        .result-box .col {
+            flex: 1;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .result-box .col:last-child {
+            border-right: none;
+        }
+
+        .result-box .num {
+            font-size: 20px;
+            font-weight: 700;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .result-box .label {
+            font-size: 10px;
+            opacity: 0.85;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .future-msg {
+            font-size: 14px;
+            color: #ff6b6b;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .future-msg.show {
+            display: block;
+        }
+
+        .diff-section {
+            background: linear-gradient(145deg, #f7e9c3, #f3da8b);
+            padding: 12px 14px 14px;
+            border-radius: 20px;
+            border: 1px solid #d4a843;
+            margin-top: 4px;
+        }
+
+        .diff-section .section-title {
+            color: #7a571f;
+        }
+
+        .diff-result {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 14px;
+            padding: 8px 4px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            box-shadow: inset 0 0 0 1px rgba(255, 215, 100, 0.4);
+            position: relative;
+        }
+
+        .diff-result .col {
+            flex: 1;
+            border-right: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .diff-result .col:last-child {
+            border-right: none;
+        }
+
+        .diff-result .num {
+            font-size: 20px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .diff-result .label {
+            font-size: 10px;
+            color: #4b3a1a;
+            font-weight: 500;
+        }
+
+        .diff-indicator {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 20px;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .diff-indicator.aadhaar-older {
+            background: #1a6fb5;
+            color: white;
+        }
+
+        .diff-indicator.doc-older {
+            background: #1a9d5a;
+            color: white;
+        }
+
+        .diff-indicator.same {
+            background: #6c757d;
+            color: white;
+        }
+
+        .color-blue { color: #1a4f8b; }
+        .color-green { color: #1a7a4a; }
+
+        #hiddenBtn { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="brand-name">✦ Sandeep ✦</div>
+        <h1>📅 <span>DOB Comparator</span></h1>
+    </div>
+
+    <div class="top-calendar-badge">
+        <div class="icon-box">
+            <span class="day" id="currentDay">11</span>
+            <span class="month" id="currentMonth">AUG</span>
+        </div>
+        <div class="text-box">
+            <span>CURRENT DATE</span>
+            <strong id="currentDateDisplay">11-08-2026</strong>
+        </div>
+    </div>
+
+    <div class="section aadhaar-section">
+        <div class="section-title">🪪 Aadhaar DOB</div>
+        <input type="tel" id="aadhaarDob" placeholder="DDMMYYYY" maxlength="8" inputmode="numeric" pattern="[0-9]*"
+               oninput="validateAndCalculate(this)" onblur="validateAndCalculate(this)">
+        <div class="result-box" id="aadhaarResult">
+            <div class="col"><span class="num">0</span><span class="label">Years</span></div>
+            <div class="col"><span class="num">0</span><span class="label">Months</span></div>
+            <div class="col"><span class="num">0</span><span class="label">Days</span></div>
+        </div>
+        <div id="aadhaarFutureMsg" class="future-msg">⚠️ DOB current date से बड़ी है</div>
+    </div>
+
+    <div class="section doc-section">
+        <div class="section-title">📄 Document DOB</div>
+        <input type="tel" id="docDob" placeholder="DDMMYYYY" maxlength="8" inputmode="numeric" pattern="[0-9]*"
+               oninput="validateAndCalculate(this)" onblur="validateAndCalculate(this)">
+        <div class="result-box green" id="docResult">
+            <div class="col"><span class="num">0</span><span class="label">Years</span></div>
+            <div class="col"><span class="num">0</span><span class="label">Months</span></div>
+            <div class="col"><span class="num">0</span><span class="label">Days</span></div>
+        </div>
+        <div id="docFutureMsg" class="future-msg">⚠️ DOB current date से बड़ी है</div>
+    </div>
+
+    <div class="diff-section">
+        <div class="section-title">⚖️ Difference (Aadhaar vs Document)</div>
+        <div class="diff-result" id="diffResult">
+            <div class="col"><span class="num color-blue">0</span><span class="label">Years</span></div>
+            <div class="col"><span class="num color-blue">0</span><span class="label">Months</span></div>
+            <div class="col"><span class="num color-green">0</span><span class="label">Days</span></div>
+        </div>
+        <div id="diffIndicator" class="diff-indicator same">⏺ दोनों DOB डालें</div>
+    </div>
+</div>
+
+<script>
+    function setCurrentDate() {
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, '0');
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const yyyy = today.getFullYear();
+
+        const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+        document.getElementById('currentDay').innerText = dd;
+        document.getElementById('currentMonth').innerText = monthNames[today.getMonth()];
+        document.getElementById('currentDateDisplay').innerText = `${dd}-${mm}-${yyyy}`;
+    }
+
+    function isValidRealDate(day, month, year) {
+        if (year < 1900 || year > 2100) return false;
+        if (month < 1 || month > 12) return false;
+
+        const testDate = new Date(year, month - 1, day);
+        return testDate.getFullYear() === year &&
+               testDate.getMonth() === (month - 1) &&
+               testDate.getDate() === day;
+    }
+
+    function validateAndCalculate(inputElement) {
+        const val = inputElement.value;
+        inputElement.classList.remove('valid-date', 'invalid-date');
+
+        // Hide future message
+        const msgId = inputElement.id === 'aadhaarDob' ? 'aadhaarFutureMsg' : 'docFutureMsg';
+        document.getElementById(msgId).classList.remove('show');
+
+        if (val.length === 0) {
+            const resultBoxId = inputElement.id === 'aadhaarDob' ? 'aadhaarResult' : 'docResult';
+            updateResultBox(resultBoxId, 0, 0, 0);
+            resetDiffIfNeeded();
+            return;
+        }
+
+        if (val.length === 8) {
+            const day = parseInt(val.substring(0, 2), 10);
+            const month = parseInt(val.substring(2, 4), 10);
+            const year = parseInt(val.substring(4, 8), 10);
+
+            if (isValidRealDate(day, month, year)) {
+                inputElement.classList.add('valid-date');
+                calculateAgeForInput(inputElement.id);
+            } else {
+                inputElement.classList.add('invalid-date');
+                const resultBoxId = inputElement.id === 'aadhaarDob' ? 'aadhaarResult' : 'docResult';
+                updateResultBox(resultBoxId, 0, 0, 0);
+                resetDiffIfNeeded();
+            }
+        }
+    }
+
+    function resetDiffIfNeeded() {
+        const aVal = document.getElementById('aadhaarDob').value;
+        const dVal = document.getElementById('docDob').value;
+        if (aVal.length !== 8 || dVal.length !== 8) {
+            updateResultBox('diffResult', 0, 0, 0);
+            updateDiffIndicator(null, null);
+        }
+    }
+
+    function calculateAgeForInput(inputId) {
+        const val = document.getElementById(inputId).value;
+        if (val.length !== 8) return;
+
+        const date = parseStrictDate(val);
+        if (!date) return;
+
+        const today = new Date();
+        const msgId = inputId === 'aadhaarDob' ? 'aadhaarFutureMsg' : 'docFutureMsg';
+        const msgElement = document.getElementById(msgId);
+        
+        // ✅ अगर DOB भविष्य की है
+        if (date > today) {
+            // DOB - Current Date का डिफरेंस निकालो (पॉजिटिव)
+            const diff = getDateDifference(today, date); // today से date तक
+            const resultBoxId = inputId === 'aadhaarDob' ? 'aadhaarResult' : 'docResult';
+            updateResultBox(resultBoxId, diff.years, diff.months, diff.days);
+            
+            // ⚠️ मैसेज दिखाओ
+            msgElement.classList.add('show');
+            
+            calculateDifference();
+            return;
+        }
+
+        // ✅ नॉर्मल केस (DOB पुरानी है)
+        msgElement.classList.remove('show');
+        const diff = getDateDifference(date, today);
+        const resultBoxId = inputId === 'aadhaarDob' ? 'aadhaarResult' : 'docResult';
+        updateResultBox(resultBoxId, diff.years, diff.months, diff.days);
+        calculateDifference();
+    }
+
+    function parseStrictDate(dateStr) {
+        if (dateStr.length !== 8) return null;
+        const day = parseInt(dateStr.substring(0, 2), 10);
+        const month = parseInt(dateStr.substring(2, 4), 10);
+        const year = parseInt(dateStr.substring(4, 8), 10);
+
+        if (!isValidRealDate(day, month, year)) return null;
+        return new Date(year, month - 1, day);
+    }
+
+    function getDateDifference(fromDate, toDate) {
+        let years = toDate.getFullYear() - fromDate.getFullYear();
+        let months = toDate.getMonth() - fromDate.getMonth();
+        let days = toDate.getDate() - fromDate.getDate();
+
+        if (days < 0) {
+            // User's method: borrow the number of days from the
+            // larger date's own month. JavaScript handles leap years.
+            const daysInLargerMonth = new Date(
+                toDate.getFullYear(),
+                toDate.getMonth() + 1,
+                0
+            ).getDate();
+
+            days += daysInLargerMonth;
+            months--;
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        return { years, months, days };
+    }
+
+    function calculateDifference() {
+        const aadhaarStr = document.getElementById('aadhaarDob').value;
+        const docStr = document.getElementById('docDob').value;
+
+        if (aadhaarStr.length !== 8 || docStr.length !== 8) {
+            updateResultBox('diffResult', 0, 0, 0);
+            updateDiffIndicator(null, null);
+            return;
+        }
+
+        const aadhaarDate = parseStrictDate(aadhaarStr);
+        const docDate = parseStrictDate(docStr);
+
+        if (!aadhaarDate || !docDate) {
+            updateResultBox('diffResult', 0, 0, 0);
+            updateDiffIndicator(null, null);
+            return;
+        }
+
+        const diff = getDateDifference(
+            aadhaarDate < docDate ? aadhaarDate : docDate,
+            aadhaarDate < docDate ? docDate : aadhaarDate
+        );
+        updateResultBox('diffResult', diff.years, diff.months, diff.days);
+        
+        updateDiffIndicator(aadhaarDate, docDate);
+    }
+
+    function updateDiffIndicator(date1, date2) {
+        const indicator = document.getElementById('diffIndicator');
+        
+        if (!date1 || !date2) {
+            indicator.className = 'diff-indicator same';
+            indicator.innerText = '⏺ दोनों DOB डालें';
+            return;
+        }
+
+        if (date1.getTime() === date2.getTime()) {
+            indicator.className = 'diff-indicator same';
+            indicator.innerText = '⏺ दोनों DOB समान हैं';
+        } else if (date1 < date2) {
+            indicator.className = 'diff-indicator aadhaar-older';
+            const diff = getDateDifference(date1, date2);
+            let msg = '📌 आधार DOB पुरानी है (दस्तावेज़ ';
+            if (diff.years > 0) msg += diff.years + ' साल ';
+            if (diff.months > 0) msg += diff.months + ' महीने ';
+            if (diff.days > 0 || (diff.years === 0 && diff.months === 0)) msg += diff.days + ' दिन';
+            msg += ' नई है)';
+            indicator.innerText = msg;
+        } else {
+            indicator.className = 'diff-indicator doc-older';
+            const diff = getDateDifference(date2, date1);
+            let msg = '📌 दस्तावेज़ DOB पुरानी है (आधार ';
+            if (diff.years > 0) msg += diff.years + ' साल ';
+            if (diff.months > 0) msg += diff.months + ' महीने ';
+            if (diff.days > 0 || (diff.years === 0 && diff.months === 0)) msg += diff.days + ' दिन';
+            msg += ' नई है)';
+            indicator.innerText = msg;
+        }
+    }
+
+    function updateResultBox(id, y, m, d) {
+        const box = document.getElementById(id);
+        const nums = box.querySelectorAll('.col .num');
+        if (nums.length === 3) {
+            nums[0].innerText = y;
+            nums[1].innerText = m;
+            nums[2].innerText = d;
+        }
+    }
+
+    window.onload = function() {
+        setCurrentDate();
+    };
+</script>
+
+</body>
+</html>
